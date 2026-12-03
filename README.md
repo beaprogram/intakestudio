@@ -39,3 +39,9 @@ npm run test:e2e
 ```
 
 The PostgreSQL test covers concurrent publication, stale edits, immutable schemas and organization checks. The Chromium test exercises a version change and checks the applicant form with axe.
+
+## End-to-end walkthrough
+
+Staff can open **Preview application** to inspect the questions, choices and required fields by step before publication. Applicants move through the steps with **Next step** and **Back**, or choose **Save draft** from either step. The application moves focus to the step heading when navigating and to the validation message when the server rejects a submission.
+
+The browser test publishes a previewed form, submits both the stored version and the new version in distinct flows, and checks both reviewer views. The applicant progresses and submits using Tab and Enter. The test also verifies that a newly required field is associated with its error and that an unrelated staff session receives a 404 for both applications.

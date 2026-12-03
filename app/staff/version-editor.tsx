@@ -1,7 +1,7 @@
 "use client";
 import { useActionState, useState, useRef } from "react";
 import { publishForm } from "../actions";
-import type { Field } from "../types";
+import { applicationSteps, type Field } from "../types";
 
 export default function VersionEditor({
   id,
@@ -107,6 +107,38 @@ export default function VersionEditor({
           )}
         </fieldset>
       ))}
+      <details className="form-preview">
+        <summary>Preview application</summary>
+        {applicationSteps(current).map((step, index, steps) => (
+          <section key={index} aria-label={"Step " + (index + 1)}>
+            <h3>
+              Step {index + 1} of {steps.length}
+            </h3>
+            {step.length ? (
+              <dl>
+                {step.map((field) => (
+                  <div key={field.key} className="answer">
+                    <dt>{field.label.trim() || "Untitled question"}</dt>
+                    <dd>
+                      {field.type === "select"
+                        ? field.options
+                            .map((value) => value.trim())
+                            .filter(Boolean)
+                            .join(", ") || "No choices added"
+                        : field.type === "textarea"
+                          ? "Long text"
+                          : "Short text"}
+                      {field.required ? " · Required" : ""}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            ) : (
+              <p>Add a question to preview it.</p>
+            )}
+          </section>
+        ))}
+      </details>
       <div className="actions">
         <button
           className="secondary"
